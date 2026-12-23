@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { projectsData } from "../data/projects";
 import { ProjectCard } from "../components/ProjectCard";
+import ProjectPopup from "../components/ProjectPopup";
 
 function Portfolio() {
     
     const [showProjects, setShowProjects] = useState(false);
+    const [selectedProject, setSelectedProject] = useState(null);
 
     return (
         <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
@@ -41,10 +43,22 @@ function Portfolio() {
                         //     whatYouLearned={project.whatYouLearned}
                         //     role={project.role}
                         //     challengesSolved={project.challengesSolved}
+                        //     onSelect={() => setSelectedProject(project)}
                         // />
-                        <ProjectCard key={project.id} {...project} />
+                        <ProjectCard 
+                            key={project.id} 
+                            {...project} 
+                            onSelect={() => setSelectedProject(project)}    
+                        />
                     ))}
                 </div>
+            )}
+
+            {selectedProject && (
+                <ProjectPopup
+                    {...selectedProject}
+                    onClose={() => setSelectedProject(null)}
+                />
             )}
         </section>
     );

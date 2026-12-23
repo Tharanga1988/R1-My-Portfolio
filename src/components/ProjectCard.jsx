@@ -8,9 +8,21 @@ export function ProjectCard({
     whatYouLearned,
     role,
     challengesSolved,
+    onSelect,
 }) {
     return (
-        <article className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-0.5 hover:shadow-md">
+        <article 
+            onClick={onSelect}
+            onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelect?.();
+                }
+            }}
+            tabIndex={0}
+            role="button"
+            className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-0.5 hover:shadow-md"
+        >
             {screenshot && (
                 <img 
                 src={screenshot}
@@ -29,6 +41,7 @@ export function ProjectCard({
                             href={githubRepo}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
                             className="shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-200 hover:text-slate-900"
                         >
                             GitHub Repo
